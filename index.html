@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Best Dinosaur</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: #fff; }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    img { max-width: 80vw; max-height: 100vh; display: block; }
+  </style>
+</head>
+<body>
+  <img id="dino" alt="">
+  <script>
+    const images = ['thebestdinosaur.png', 'BRACHIOSAURUS.png', 'TREX.png', 'TRICERATOPS.png'];
+    const last = localStorage.getItem('lastDino');
+    const pool = last ? images.filter(i => i !== last) : images;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    localStorage.setItem('lastDino', pick);
+    document.getElementById('dino').src = pick;
+  </script>
+</body>
+</html>
